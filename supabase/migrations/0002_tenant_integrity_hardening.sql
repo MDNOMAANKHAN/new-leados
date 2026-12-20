@@ -26,7 +26,7 @@ alter table public.activities
   add constraint activities_lead_same_org_fk
   foreign key (organization_id,lead_id)
   references public.leads(organization_id,id)
-  on delete set null (lead_id),
+  on delete cascade,
   add constraint activities_contact_same_org_fk
   foreign key (organization_id,contact_id)
   references public.contacts(organization_id,id)
