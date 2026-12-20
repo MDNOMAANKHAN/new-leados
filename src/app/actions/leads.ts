@@ -76,13 +76,7 @@ export async function createLead(formData: FormData) {
     }
   }
 
-  await supabase.from("audit_logs").insert({
-    organization_id: parsed.data.organizationId,
-    actor_id: String(userId),
-    action: "lead.created",
-    entity_type: "lead",
-    entity_id: lead.id,
-  });
+  // Lead audit entries are written by a database trigger, not by client input.
 
   revalidatePath("/dashboard/leads");
   redirect("/dashboard/leads?created=1");
